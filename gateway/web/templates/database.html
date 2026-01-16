@@ -1,0 +1,36 @@
+{{ define "content" }}
+<h1>База данных</h1>
+<div class="d-flex gap-3 mb-3">
+    <select class="form-select" id="tableSelect">
+        <option>выбрать таблицу</option>
+    </select>
+    <input type="number" class="form-control" id="limitInput" placeholder="Лимит (20)" value="20">
+    <button class="btn btn-primary btn-xs" id="refreshTable">🔄 Обновить данные</button>
+</div>
+
+<div id="filter-container" class="d-flex flex-wrap gap-2 mb-2">
+    <button class="btn btn-primary" id="applyFilter">Извлечь</button>
+</div>
+
+
+
+<div id="columnControls" class="mb-3">
+    <label>Отобразить колонки:</label>
+    <div id="columnCheckboxes"></div>
+</div>
+<table class="table table-bordered">
+    <thead id="db-table-head">
+    <tr>
+        <th>Загрузка...</th>
+    </tr>
+    </thead>
+    <tbody id="db-table-body">
+    <tr>
+        <td>Выберите таблицу</td>
+    </tr>
+    </tbody>
+</table>
+
+<button class="btn btn-success" id="addRecord">Добавить запись</button>
+
+{{ end }}

@@ -1,0 +1,129 @@
+{{ define "content" }}
+    <h1>Настройки</h1>
+<div class="container mb-4">
+    <div class="card">
+        <div class="card-body">
+
+            <div class="form-block">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <h6>Сайт</h6>
+                        <input type="hidden" name="id">
+                        <label for="siteNameInput" class="form-label">Название сайта</label>
+                        <div class="d-flex">
+                            <input type="text" class="form-control site-name" id="siteNameInput" name="site_name" placeholder="название сайта">
+                            <div class="form-check ms-2">
+                                <input class="form-check-input" type="checkbox" id="headlessCheckbox" name="headless">
+                                <label class="form-check-label" for="headlessCheckbox">
+                                    парсинг через браузер
+                                </label>
+                            </div>
+                            <button type="button" class="btn btn-danger ms-2 d-none remove-site-btn" id="removeSiteBtn" style="font-size: 14px; padding: 0.25rem 0.5rem;">-</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 ms-auto">
+                        <label for="siteSelect" class="form-label">Выберите сайт</label>
+                        <select class="form-select site-select" multiple id="siteSelect" name="site_id" style="height: 100px;">
+<!--                            <option value="" disabled>выбрать сайт</option>-->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h6>Время выполнения запроса</h6>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <input type="hidden" name="id">
+                            <input type="hidden" name="site_name_id">
+                            <label for="fromTimeInput" class="form-label">От</label>
+                            <input type="text" class="form-control" id="fromTimeInput" name="from" placeholder="от">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="toTimeInput" class="form-label">До</label>
+                            <input type="text" class="form-control" id="toTimeInput" name="to" placeholder="до">
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h6>Строка запроса</h6>
+                    <div class="query-rows">
+                        <div class="row g-3 query-row">
+                            <div class="col-md-2">
+                                <input type="hidden" name="id">
+                                <input type="hidden" name="site_name_id">
+                                <label for="requestNameInput" class="form-label">Имя</label>
+                                <input type="text" class="form-control" id="requestNameInput" name="name" placeholder="имя">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="requestValueInput" class="form-label">Значение</label>
+                                <input type="text" class="form-control" id="requestValueInput" name="value" placeholder="значение">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="requestDepthInput" class="form-label">Глубина</label>
+                                <input type="text" class="form-control" id="requestDepthInput" name="depth" placeholder="глубина">
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="button" class="btn btn-success add-query-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pattern-container">
+                        <div class="block pattern-block">
+                            <h6>Паттерн</h6>
+                            <div class="pattern-rows">
+                                <div class="pattern-row">
+                                    <div class="row g-3 align-items-center">
+                                        <div class="col-md-2">
+                                            <input type="hidden" name="id">
+                                            <input type="hidden" name="site_name_id">
+                                            <label for="patternNameInput" class="form-label">Имя</label>
+                                            <input type="text" class="form-control unlockable" id="patternNameInput" name="name" placeholder="имя">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label for="patternValueInput" class="form-label">Значение</label>
+                                            <input type="text" class="form-control unlockable" id="patternValueInput" name="value" placeholder="значение">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label for="patternDepthInput" class="form-label">Глубина</label>
+                                            <input type="text" class="form-control unlockable" id="patternDepthInput" name="depth" placeholder="глубина">
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3 mt-3">
+                                        <div class="col-md-3">
+                                            <div class="d-flex flex-column mb-2">
+                                            </div>
+                                            <select class="form-select command-select" style="width: 100%;" data-index="0">
+                                                <option value="" >Выбрать команду</option>
+                                            </select>
+                                                <button type="button" class="btn btn-success mb-2 add-command-btn">+</button>
+                                                <button type="button" class="btn btn-info mb-2 open-template-btn">📂</button>
+                                                <button type="button" class="btn btn-primary mb-2 save-template-btn">💾</button>
+                                                <button type="button" class="btn btn-warning mb-2 edit-template-btn">✏️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="command-blocks mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-3">
+                            <button type="button" class="btn btn-success add-pattern-btn">+</button>
+                            <button type="button" class="btn btn-danger remove-pattern-btn ms-2 d-none">-</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success submit-btn">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}
